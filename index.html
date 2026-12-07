@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de registro lunar · La puerta del Sol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+  :root{
+    --fondo:#ecefe6; --papel:#fbf8f0; --panel:#ecefe6; --linea:#dadfcb;
+    --tinta:#2b3322; --suave:#66705c; --musgo:#4f6238; --cielo:#6c95ab;
+    --dorado:#e0a526; --brasa:#c8321e;
+    --gotica:"UnifrakturCook","Cormorant Garamond",Georgia,serif;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Nunito Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);font-size:15px;line-height:1.5}
+  .hoja{position:relative;isolation:isolate;max-width:980px;margin:32px auto;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:40px 44px;overflow:hidden}
+  .marca{position:absolute;left:50%;top:420px;width:520px;max-width:80%;transform:translateX(-50%);opacity:.05;z-index:-1;pointer-events:none}
+  .etiqueta{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--suave)}
+  h1{font-family:var(--gotica);font-weight:700;font-size:46px;line-height:1.05;margin:6px 0 4px}
+  .bajada{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;line-height:1.3;color:var(--musgo);margin:0}
+  h2{font-family:var(--gotica);font-weight:700;font-size:24px;margin:0 0 10px}
+  .aviso{margin:24px 0;padding:16px 18px;background:var(--panel);border:1.5px solid var(--dorado);border-radius:8px;font-size:14px}
+  .aviso strong{display:block;font-size:14px;margin-bottom:4px}
+  .aviso ul{margin:6px 0 0;padding-left:20px}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 28px}
+  button,.boton{font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta)}
+  button.principal{background:var(--tinta);color:var(--papel)}
+  button:focus-visible,.boton:focus-within,textarea:focus-visible,input:focus-visible{outline:2px solid var(--cielo);outline-offset:2px}
+  .boton input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .boton{position:relative;display:inline-flex;align-items:center}
+  .estado{font-size:12px;color:var(--suave)}
+  section{margin:0 0 28px}
+  label.campo{display:block;font-size:12px;font-weight:800;margin:0 0 6px}
+  textarea,input[type=date],input[type=text]{width:100%;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:8px;padding:8px 10px}
+  textarea{resize:vertical;min-height:44px;overflow:hidden}
+  .fila2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  .objetivos{display:grid;gap:8px;margin:0;padding-left:22px}
+  .dias-cab,.dia{display:grid;grid-template-columns:54px 92px repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+  .dias-cab{font-size:12px;font-weight:800;padding:0 0 6px;border-bottom:1.5px solid var(--tinta)}
+  .dia{padding:8px 0;border-bottom:1px solid var(--linea)}
+  .num{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1;text-align:center;padding-top:6px}
+  .fecha{font-size:12px;color:var(--suave);padding-top:10px}
+  .dia textarea{min-height:40px;font-size:14px}
+  .movil{display:none}
+  .pie{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:32px}
+  .pie img{width:120px;height:auto}
+  .pie p{margin:0;font-size:11px;color:var(--suave);text-align:center}
+  @media (max-width:720px){
+    .hoja{margin:0;border-radius:0;padding:28px 18px}
+    h1{font-size:36px}
+    .fila2{grid-template-columns:1fr}
+    .dias-cab{display:none}
+    .dia{grid-template-columns:44px 1fr;gap:6px 10px}
+    .dia .campo-dia{grid-column:1 / -1}
+    .movil{display:block;font-size:11px;font-weight:800;margin:4px 0 2px}
+  }
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff;font-size:11px}
+    .hoja{margin:0;border:0;border-radius:0;padding:0;max-width:none}
+    .aviso,.acciones,.no-print{display:none !important}
+    textarea,input{border:0;border-bottom:1px solid var(--linea);border-radius:0;background:transparent;padding:2px 0}
+    .dia{break-inside:avoid}
+    .marca{position:fixed;top:30%}
+  }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <img class="marca" src="la_puerta_del_sol_negro.svg" alt="" aria-hidden="true" onerror="this.remove()">
+
+  <div class="etiqueta">LA NACIÓN DEL SOL · LA PUERTA DEL SOL</div>
+  <h1>Hoja de registro lunar</h1>
+  <p class="bajada">Una hoja por luna: 28 días para anotar lo que el juego te va mostrando.</p>
+
+  <div class="aviso" role="note">
+    <strong>Dónde se guarda lo que escribís</strong>
+    Lo que escribís en esta hoja se guarda solo en este navegador y en este dispositivo, en su almacenamiento interno (no son cookies, pero funciona parecido). No llega a Estudio SIX ni a nadie más: es tuyo.
+    <ul>
+      <li>Se puede borrar si limpiás los datos de navegación, si usás una ventana privada o de incógnito, o si el navegador libera espacio.</li>
+      <li>No aparece si la abrís desde otro navegador o desde otro dispositivo.</li>
+      <li>Por eso, lo mejor es <b>guardarla en PDF o imprimirla</b> al cerrar cada luna, y descargar de vez en cuando una <b>copia de respaldo</b>, que podés volver a cargar acá.</li>
+    </ul>
+  </div>
+
+  <div class="acciones">
+    <button type="button" class="principal" id="imprimir">Guardar en PDF o imprimir</button>
+    <button type="button" id="respaldo">Descargar copia de respaldo</button>
+    <label class="boton">Cargar copia de respaldo<input type="file" id="cargar" accept="application/json,.json"></label>
+    <button type="button" id="nueva">Empezar una luna nueva</button>
+    <span class="estado" id="estado" aria-live="polite"></span>
+  </div>
+
+  <section>
+    <div class="fila2">
+      <div>
+        <label class="campo" for="pregunta">Mi pregunta madre</label>
+        <textarea id="pregunta" data-k="pregunta" rows="2"></textarea>
+      </div>
+      <div>
+        <label class="campo" for="inicio">Esta luna empieza el</label>
+        <input type="date" id="inicio" data-k="inicio">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mis objetivos SMART de esta luna</h2>
+    <ol class="objetivos">
+      <li><textarea data-k="obj1" rows="1" aria-label="Objetivo 1"></textarea></li>
+      <li><textarea data-k="obj2" rows="1" aria-label="Objetivo 2"></textarea></li>
+      <li><textarea data-k="obj3" rows="1" aria-label="Objetivo 3"></textarea></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Los 28 días</h2>
+    <p class="estado" style="margin:0 0 10px">Completá solo los días en que pase algo: un casillero vacío también es parte del juego.</p>
+    <div class="dias-cab" aria-hidden="true"><div>Día</div><div>Fecha</div><div>Qué pasó</div><div>Sincronicidades importantes</div><div>Experiencia mística</div></div>
+    <div id="dias"></div>
+  </section>
+
+  <section>
+    <label class="campo" for="cierre">Al cerrar la luna: ¿qué nueva pregunta te deja este ciclo?</label>
+    <textarea id="cierre" data-k="cierre" rows="2"></textarea>
+  </section>
+
+  <div class="pie">
+    <img src="firma_v2_verde_transparente.svg" alt="Firma de Sirio" onerror="this.remove()">
+    <p>Hoja de registro lunar · Misión principal de La puerta del Sol</p>
+  </div>
+</main>
+
+<template id="tpl-dia">
+  <div class="dia">
+    <div class="num"></div>
+    <div class="fecha"></div>
+    <div class="campo-dia"><span class="movil">Qué pasó</span><textarea rows="1"></textarea></div>
+    <div class="campo-dia"><span class="movil">Sincronicidades importantes</span><textarea rows="1"></textarea></div>
+    <div class="campo-dia"><span class="movil">Experiencia mística</span><textarea rows="1"></textarea></div>
+  </div>
+</template>
+
+<script>
+(function () {
+  var CLAVE = 'registro-lunar-v1';
+  var COLS = [['paso', 'Qué pasó'], ['sinc', 'Sincronicidades importantes'], ['mistica', 'Experiencia mística']];
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var estado = document.getElementById('estado');
+  var disponible = true;
+
+  // Construir los 28 días
+  var cont = document.getElementById('dias');
+  var tpl = document.getElementById('tpl-dia');
+  for (var d = 1; d <= 28; d++) {
+    var n = tpl.content.cloneNode(true);
+    n.querySelector('.num').textContent = d;
+    n.querySelector('.fecha').setAttribute('data-dia', d);
+    var tas = n.querySelectorAll('textarea');
+    for (var c = 0; c < COLS.length; c++) {
+      tas[c].setAttribute('data-k', 'd' + d + '_' + COLS[c][0]);
+      tas[c].setAttribute('aria-label', 'Día ' + d + ': ' + COLS[c][1]);
+    }
+    cont.appendChild(n);
+  }
+
+  var campos = function () { return document.querySelectorAll('[data-k]'); };
+
+  function crecer(el) {
+    if (el.tagName !== 'TEXTAREA') return;
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 2 + 'px';
+  }
+
+  function fechas() {
+    var v = document.getElementById('inicio').value;
+    var celdas = document.querySelectorAll('.fecha');
+    for (var i = 0; i < celdas.length; i++) {
+      if (!v) { celdas[i].textContent = ''; continue; }
+      var p = v.split('-');
+      var f = new Date(+p[0], +p[1] - 1, +p[2] + i);
+      celdas[i].textContent = f.getDate() + ' ' + MESES[f.getMonth()];
+    }
+  }
+
+  function leer() {
+    var datos = {};
+    var cs = campos();
+    for (var i = 0; i < cs.length; i++) datos[cs[i].getAttribute('data-k')] = cs[i].value;
+    return datos;
+  }
+
+  function escribir(datos) {
+    var cs = campos();
+    for (var i = 0; i < cs.length; i++) {
+      var k = cs[i].getAttribute('data-k');
+      cs[i].value = (datos && typeof datos[k] === 'string') ? datos[k] : '';
+      crecer(cs[i]);
+    }
+    fechas();
+  }
+
+  function hora() {
+    var t = new Date();
+    return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+  }
+
+  function guardar() {
+    if (!disponible) return;
+    try {
+      localStorage.setItem(CLAVE, JSON.stringify(leer()));
+      estado.textContent = 'Guardado en este navegador · ' + hora();
+    } catch (e) {
+      disponible = false;
+      estado.textContent = 'Este navegador no permite guardar. Guardá en PDF o descargá una copia antes de cerrar.';
+    }
+  }
+
+  // Cargar lo guardado
+  try {
+    var previo = localStorage.getItem(CLAVE);
+    if (previo) { escribir(JSON.parse(previo)); estado.textContent = 'Recuperamos lo que tenías guardado en este navegador.'; }
+    else { fechas(); }
+  } catch (e) {
+    disponible = false;
+    fechas();
+    estado.textContent = 'Este navegador no permite guardar. Guardá en PDF o descargá una copia antes de cerrar.';
+  }
+
+  var espera;
+  document.addEventListener('input', function (ev) {
+    if (!ev.target.hasAttribute || !ev.target.hasAttribute('data-k')) return;
+    crecer(ev.target);
+    if (ev.target.id === 'inicio') fechas();
+    clearTimeout(espera);
+    espera = setTimeout(guardar, 400);
+  });
+
+  document.getElementById('imprimir').addEventListener('click', function () {
+    var cs = campos();
+    for (var i = 0; i < cs.length; i++) crecer(cs[i]);
+    window.print();
+  });
+
+  function descargar() {
+    var datos = leer();
+    datos._tipo = 'registro-lunar';
+    var blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var nombre = 'registro-lunar' + (datos.inicio ? '-' + datos.inicio : '') + '.json';
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    estado.textContent = 'Copia descargada: ' + nombre;
+  }
+  document.getElementById('respaldo').addEventListener('click', descargar);
+
+  document.getElementById('cargar').addEventListener('change', function (ev) {
+    var archivo = ev.target.files && ev.target.files[0];
+    if (!archivo) return;
+    var lector = new FileReader();
+    lector.onload = function () {
+      try {
+        var datos = JSON.parse(lector.result);
+        if (!datos || datos._tipo !== 'registro-lunar') throw new Error('formato');
+        escribir(datos);
+        guardar();
+        estado.textContent = 'Copia cargada.';
+      } catch (e) {
+        estado.textContent = 'Ese archivo no es una copia de la hoja de registro lunar.';
+      }
+      ev.target.value = '';
+    };
+    lector.readAsText(archivo);
+  });
+
+  document.getElementById('nueva').addEventListener('click', function () {
+    var ok = window.confirm('Vas a vaciar la hoja para empezar una luna nueva. Si todavía no la guardaste en PDF o no descargaste una copia, hacelo antes. ¿Seguimos?');
+    if (!ok) return;
+    var pregunta = document.getElementById('pregunta').value;
+    escribir({ pregunta: pregunta });
+    guardar();
+    estado.textContent = 'Hoja lista para una luna nueva. Tu pregunta madre quedó guardada.';
+  });
+
+  window.addEventListener('resize', function () {
+    var cs = campos();
+    for (var i = 0; i < cs.length; i++) crecer(cs[i]);
+  });
+})();
+</script>
+</body>
+</html>
